@@ -18,7 +18,7 @@
       "aliases": [
         "浏览或查找文件"
       ],
-      "description": "List one folder. Use returned folder paths and a name fragment in query.",
+      "description": "List one folder or filter its names with query. Continue with next as offset for the same resource, folder and query.",
       "input": {
         "type": "object",
         "properties": {
@@ -37,6 +37,11 @@
             "type": "string",
             "minLength": 0,
             "maxLength": 255
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
           }
         },
         "required": [],
@@ -160,7 +165,7 @@
               ],
               "additionalProperties": false
             },
-            "maxItems": 500
+            "maxItems": 100
           },
           "summary": {
             "type": "array",
@@ -214,6 +219,11 @@
               "additionalProperties": false
             },
             "maxItems": 1
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
           }
         },
         "required": [

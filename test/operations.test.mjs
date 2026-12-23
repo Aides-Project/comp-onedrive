@@ -4,7 +4,7 @@ import manifest from '../component/component.json' with {type:'json'}
 import connector from '../component/connector/onedrive.json' with {type:'json'}
 
 test('One delegated account, one selected folder, no scripts or secondary origin',()=>{
-  assert.equal(manifest.minAidesVersion,'0.8.0')
+  assert.equal(manifest.minAidesVersion,'0.8.1')
   assert.deepEqual(connector.connections,[{id:'onedrive',origin:'https://graph.microsoft.com'}])
   assert.deepEqual(connector.resources.map(r=>r.id),['folder'])
   for(const op of connector.operations){
@@ -62,4 +62,19 @@ test('No implicit background writes, credentials, cursors or drive-wide delta',(
   assert.equal(op.execution.capability,'sync')
   assert.deepEqual(op.effects,['read','outbound'])
   assert.deepEqual(Object.keys(op.input.properties),['resource'])
+})
+
+test('Only browse accepts offsets or supplies a continuation, with compatible first-page inputs',()=>{
+  const browse=connector.operations.find(op=>op.id==='browse')
+  assert.deepEqual(browse.availability.slice().sort(),['agent','view'])
+  assert.deepEqual(browse.input.required,[])
+  assert.deepEqual(browse.input.properties.offset,{type:'integer',minimum:0,maximum:10000})
+  assert.deepEqual(browse.output.properties.next,{type:'integer',minimum:1,maximum:10000})
+  assert.ok(!browse.output.required.includes('next'))
+  assert.equal(browse.output.properties.items.maxItems,100)
+  for(const key of ['items','summary']) assert.ok(!('next' in browse.output.properties[key].items.properties))
+  for(const op of connector.operations.filter(op=>op!==browse && op.execution.capability!=='file')){
+    assert.ok(!('offset' in op.input.properties))
+    assert.ok(!('next' in op.output.properties))
+  }
 })

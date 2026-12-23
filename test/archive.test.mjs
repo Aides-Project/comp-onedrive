@@ -74,3 +74,21 @@ test('Real page mappings use reviewed metadata, fail on omission, and never send
   writeFileSync(join(dir,'views.json'),JSON.stringify(vectors))
   assert.equal(run(['test','component','views.json']).cases,vectors.length)
 })
+
+test('The host schema keeps first-page compatibility and rejects forged page fields',{skip:!cli},t=>{
+  const {dir,run}=prepare(t)
+  const first=cases.find(c=>c.operation==='browse'&&c.caller==='agent'&&c.expect==='accept')
+  const {input,output}=first
+  const vectors=[first]
+  for(const offset of [0,100,10000,-1,1.5,10001,'100',null]){
+    vectors.push({...first,input:{...input,offset},expect:[0,100,10000].includes(offset)?'accept':'deny'})
+  }
+  for(const next of [1,100,10000,-1,0,1.5,10001,'100',null]){
+    vectors.push({...first,output:{...output,next},expect:[1,100,10000].includes(next)?'accept':'deny'})
+  }
+  vectors.push({...first,input:{...input,next:100},expect:'deny'},
+    {...first,output:{...output,summary:[{...preview.browse.summary[0],next:100}]},expect:'deny'},
+    {...first,output:{...output,items:Array(101).fill(output.items[0])},expect:'deny'})
+  writeFileSync(join(dir,'pages.json'),JSON.stringify(vectors))
+  assert.equal(run(['test','component','pages.json']).cases,vectors.length)
+})
