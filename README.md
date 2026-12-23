@@ -43,3 +43,14 @@ Upload a saved copy, check the name, bytes and SHA-256, then confirm the account
 Recent changes lists up to ten recently modified items within the selection. To enable an independent read-only refresh rule, grant drive.sync and explicitly approve a schedule and network budget. This uses a bounded snapshot of the selected folder. No drive-wide delta cursor or automatic upload is requested. Browsing examines at most four pages and shows at most 100 matches. Nested item ID chains are limited to five levels. Treat partial results as incomplete, and wait the specified interval on a rate limit.
 
 Only the host can reconcile an interrupted upload session, check which ranges are missing and verify the final file. This package cannot reissue a lost write. Check the remote version, byte count and digest after a disconnect. Never supply a session URL in a form. Re-select a file after a stale handle, and start a new upload only when the original outcome is established.
+
+A synthetic input for offline preview is included in test/fixtures/preview.json. Set AIDES_DESKTOP to an isolated debug build. Run the following for en and zh-Hans and repeat for empty, denied and error.
+
+~~~sh
+for entry in views/files.json views/transfer.json widgets/recent.json
+do
+  node "$AIDES_COMPONENT_CLI" preview component "$entry" normal test/fixtures/preview.json zh-Hans
+done
+~~~
+
+The preview uses no credentials and dispatches no operations. In a disposable workspace, verify both folder navigation and the current folder shown above the list. For long local directories with more items, select the desired file directly on the host. On an unavailable account, reconnect and rebind explicitly. Disconnecting locally does not guarantee provider-side revocation.

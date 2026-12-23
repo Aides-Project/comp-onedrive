@@ -1,0 +1,96 @@
+{
+  "browse": {
+    "resource": "D/F",
+    "source": "OneDrive",
+    "status": "ok",
+    "asOf": "2026-12-20T00:00:00Z",
+    "folder": "Projects",
+    "version": "parent",
+    "items": [
+      {
+        "id": "AB",
+        "title": "Review.docx",
+        "detail": "Draft",
+        "type": "file",
+        "size": 80,
+        "version": "v1",
+        "modified": "2026-12-20T00:00:00Z",
+        "path": "Projects/AB"
+      },
+      {
+        "id": "F2",
+        "title": "会议 Notes",
+        "detail": "Draft",
+        "type": "folder",
+        "size": 0,
+        "version": "v1",
+        "modified": "2026-12-20T00:00:00Z",
+        "path": "Projects/F2"
+      }
+    ],
+    "summary": [
+      {
+        "resource": "D/F",
+        "source": "OneDrive",
+        "status": "ok",
+        "asOf": "2026-12-20T00:00:00Z",
+        "folder": "Projects",
+        "version": "parent"
+      }
+    ]
+  },
+  "list": {
+    "items": [
+      {
+        "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "name": "Brief.docx",
+        "size": 85,
+        "kind": "external",
+        "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      }
+    ],
+    "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+    "offset": 0,
+    "more": false
+  },
+  "recent": {
+    "resource": "D/F",
+    "source": "OneDrive",
+    "status": "ok",
+    "asOf": "2026-12-20T00:00:00Z",
+    "folder": "Projects",
+    "version": "parent",
+    "items": [
+      {
+        "id": "AB",
+        "title": "Review.docx",
+        "detail": "Draft",
+        "type": "file",
+        "size": 80,
+        "version": "v1",
+        "modified": "2026-12-20T00:00:00Z",
+        "path": "Projects/AB"
+      },
+      {
+        "id": "F2",
+        "title": "会议 Notes",
+        "detail": "Draft",
+        "type": "folder",
+        "size": 0,
+        "version": "v1",
+        "modified": "2026-12-20T00:00:00Z",
+        "path": "Projects/F2"
+      }
+    ],
+    "summary": [
+      {
+        "resource": "D/F",
+        "source": "OneDrive",
+        "status": "ok",
+        "asOf": "2026-12-20T00:00:00Z",
+        "folder": "Projects",
+        "version": "parent"
+      }
+    ]
+  }
+}
