@@ -395,5 +395,577 @@
       "destinationVersion": "root"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "list",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "items": [
+        {
+          "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "name": "Brief.docx",
+          "size": 85,
+          "kind": "external",
+          "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        }
+      ],
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "offset": 0,
+      "more": false
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "size": 85,
+      "kind": "external",
+      "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1",
+      "page": 1
+    },
+    "output": {
+      "name": "page.pdf",
+      "kind": "staged",
+      "mediaType": "application/pdf",
+      "size": 512,
+      "preview": {}
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "name": "Brief.docx"
+    },
+    "output": {
+      "receipt": "receipt",
+      "items": [
+        {
+          "index": 0,
+          "name": "Brief.docx",
+          "status": "ok",
+          "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "output": {
+      "resource": "D/F",
+      "folder": "",
+      "source": "OneDrive",
+      "status": "verified",
+      "asOf": "2026-12-20T00:00:00Z",
+      "version": "parent2",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "summary": [
+        {
+          "resource": "D/F",
+          "folder": "",
+          "source": "OneDrive",
+          "status": "verified",
+          "asOf": "2026-12-20T00:00:00Z",
+          "version": "parent2",
+          "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ],
+      "items": [
+        {
+          "id": "AB",
+          "title": "Brief.docx",
+          "detail": "Draft",
+          "type": "file",
+          "version": "v1",
+          "size": 85,
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "AB"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "list",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "list",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "list",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "list",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "read",
+    "caller": "script",
+    "input": {
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "read",
+    "caller": "automation",
+    "input": {
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "read",
+    "caller": "widget",
+    "input": {
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "preview",
+    "caller": "script",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "preview",
+    "caller": "automation",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "preview",
+    "caller": "widget",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "script",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "automation",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "widget",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "download",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "name": "Brief.docx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "download",
+    "caller": "script",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "name": "Brief.docx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "download",
+    "caller": "automation",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "name": "Brief.docx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "download",
+    "caller": "widget",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "name": "Brief.docx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "transfer": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1",
+      "directory": "path",
+      "name": "Brief.docx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "name": "Brief.docx",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "download",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "directory": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "name": "Brief.docx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "",
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "handle": "path",
+      "name": "Brief.docx",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "uploadUrl": "redacted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "raw": "inline"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "id": "AB",
+      "version": "v1",
+      "page": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "output": {
+      "resource": "D/F",
+      "folder": "",
+      "source": "OneDrive",
+      "status": "unknown",
+      "asOf": "2026-12-20T00:00:00Z",
+      "version": "parent2",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "summary": [
+        {
+          "resource": "D/F",
+          "folder": "",
+          "source": "OneDrive",
+          "status": "verified",
+          "asOf": "2026-12-20T00:00:00Z",
+          "version": "parent2",
+          "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ],
+      "items": [
+        {
+          "id": "AB",
+          "title": "Brief.docx",
+          "detail": "Draft",
+          "type": "file",
+          "version": "v1",
+          "size": 85,
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "AB"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    "output": {
+      "resource": "D/F",
+      "folder": "",
+      "source": "OneDrive",
+      "status": "verified",
+      "asOf": "2026-12-20T00:00:00Z",
+      "version": "parent2",
+      "summary": [
+        {
+          "resource": "D/F",
+          "folder": "",
+          "source": "OneDrive",
+          "status": "verified",
+          "asOf": "2026-12-20T00:00:00Z",
+          "version": "parent2",
+          "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        }
+      ],
+      "items": [
+        {
+          "id": "AB",
+          "title": "Brief.docx",
+          "detail": "Draft",
+          "type": "file",
+          "version": "v1",
+          "size": 85,
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "AB"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    "output": {
+      "handle": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "name": "Brief.docx",
+      "size": 85,
+      "kind": "external",
+      "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "digest": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+      "content": "raw"
+    },
+    "expect": "deny"
   }
 ]

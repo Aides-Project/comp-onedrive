@@ -31,3 +31,9 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
 An archive contains runtime files only. Inspect each native page in an isolated AidesDesktop preview and exercise permissions against a synthetic provider before any release. This package does not supply a client ID, register providers or create accounts.
+
+## File transfers
+
+The Transfers page needs host file v1 and service v1. Select a source on the workspace host with list and read grants or choose an output folder with create access. These grants are separate from cloud permissions. Use the same binding. Grant drive.download for local previews and downloads. Grant drive.upload and drive.write to upload. Only the View may transfer files. Office content editing is separate.
+
+Upload a saved copy, check the name, bytes and SHA-256, then confirm the account and destination. Files must be nonempty to upload. The service limits transfers to 32 MiB. Confirm the returned digest, item and version. For downloads, check the receipt and each item’s status. A new local copy uses the original name. If it already exists, choose another folder. Do not retry an uncertain transfer until the host and destination have been checked. Signed transfer URLs belong to the host and must never appear in Chat.

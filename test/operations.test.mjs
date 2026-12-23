@@ -33,3 +33,23 @@ test('Chat changes require explicit scope and current versions',()=>{
     assert.ok(!('overwrite' in op.input.properties))
   }
 })
+
+test('Only a View can select or transfer bytes',()=>{
+  for(const id of ['preview','download','list','read','upload']){
+    const op=connector.operations.find(op=>op.id===id)
+    assert.deepEqual(op.availability,['view'])
+    if(['list','read'].includes(id)){
+      assert.equal(op.connection,undefined)
+      assert.deepEqual(op.execution,{adapter:'host',version:1,capability:'file',action:id})
+      assert.deepEqual(op.effects,['read'])
+    } else if(id!=='preview'){
+      assert.deepEqual(op.effects,['create','outbound'])
+      assert.ok(op.input.required.includes('resource'))
+      assert.ok(op.input.required.includes('name'))
+    }
+  }
+  const upload=connector.operations.find(op=>op.id==='upload')
+  for(const field of ['digest','handle']) assert.equal(upload.input.properties[field].minLength,64)
+  assert.ok(upload.output.required.includes('digest'))
+  assert.deepEqual(upload.output.properties.status.enum,['verified'])
+})
