@@ -1,0 +1,399 @@
+[
+  {
+    "connector": "onedrive",
+    "operation": "browse",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "ok",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "parent",
+      "items": [
+        {
+          "id": "AB",
+          "title": "Review.docx",
+          "detail": "Draft",
+          "type": "file",
+          "size": 80,
+          "version": "v1",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "Projects/AB"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "browse",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "query": "Review"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "ok",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "parent",
+      "items": [
+        {
+          "id": "AB",
+          "title": "Review.docx",
+          "detail": "Draft",
+          "type": "file",
+          "size": 80,
+          "version": "v1",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "Projects/AB"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "ok",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "parent",
+      "items": [
+        {
+          "id": "AB",
+          "title": "Review.docx",
+          "detail": "Draft",
+          "type": "file",
+          "size": 80,
+          "version": "v1",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "Projects/AB"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "ok",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "parent",
+      "items": [
+        {
+          "id": "AB",
+          "title": "Review.docx",
+          "detail": "Draft",
+          "type": "version",
+          "size": 80,
+          "version": "v1",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "Projects/AB"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "mkdir",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folderVersion": "parent",
+      "name": "Drafts"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "verified",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "parent",
+      "items": [
+        {
+          "id": "AB",
+          "title": "Drafts",
+          "detail": "Draft",
+          "type": "folder",
+          "size": 0,
+          "version": "v1",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "Projects/AB"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "rename",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1",
+      "old": "Review.docx",
+      "name": "Brief.docx"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "verified",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "parent",
+      "items": [
+        {
+          "id": "AB",
+          "title": "Brief.docx",
+          "detail": "Draft",
+          "type": "file",
+          "size": 80,
+          "version": "v2",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "Projects/AB"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1",
+      "old": "Review.docx",
+      "destination": "",
+      "destinationVersion": "root"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "verified",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "",
+      "version": "parent",
+      "items": [
+        {
+          "id": "AB",
+          "title": "Review.docx",
+          "detail": "Draft",
+          "type": "file",
+          "size": 80,
+          "version": "v2",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "AB"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "url": "https://example.invalid"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "browse",
+    "caller": "view",
+    "input": {
+      "accessToken": "fake"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "details",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "mkdir",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "name": "a"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "rename",
+    "caller": "view",
+    "input": {
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1",
+      "old": "Review.docx",
+      "name": "Brief.docx"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1",
+      "old": "Review.docx",
+      "destination": ""
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "move",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1",
+      "old": "Review.docx",
+      "destination": "",
+      "destinationVersion": "root",
+      "overwrite": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "rename",
+    "caller": "view",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1",
+      "old": "Review.docx",
+      "name": "Brief.docx",
+      "drive": "D2"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "rename",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1",
+      "old": "Review.docx",
+      "name": "Brief.docx"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "ok",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "parent",
+      "items": [
+        {
+          "id": "AB",
+          "title": "Review.docx",
+          "detail": "Draft",
+          "type": "file",
+          "size": 80,
+          "version": "v1",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "Projects/AB"
+        }
+      ]
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "browse",
+    "caller": "view",
+    "input": {},
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "ok",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "parent",
+      "items": [
+        {
+          "id": "AB",
+          "title": "Review.docx",
+          "detail": "Draft",
+          "type": "file",
+          "size": 80,
+          "version": "v1",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "Projects/AB"
+        }
+      ],
+      "downloadUrl": "redacted"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "move",
+    "caller": "automation",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1",
+      "old": "Review.docx",
+      "destination": "",
+      "destinationVersion": "root"
+    },
+    "expect": "deny"
+  }
+]

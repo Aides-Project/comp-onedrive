@@ -1,12 +1,41 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "onedrive",
+  "name": "OneDrive",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.0",
+  "description": "Search and organize files in a selected OneDrive folder.",
   "license": "MIT",
+  "keywords": [
+    "OneDrive",
+    "Microsoft Graph",
+    "cloud files",
+    "云盘",
+    "微软网盘",
+    "版本历史",
+    "文件夹"
+  ],
+  "connectors": [
+    {
+      "id": "onedrive",
+      "name": "OneDrive",
+      "entry": "connector/onedrive.json"
+    }
+  ],
   "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+    {
+      "id": "organize",
+      "name": "Organize OneDrive",
+      "entry": "skills/organize/SKILL.md",
+      "requires": [
+        "connector:onedrive"
+      ],
+      "aliases": [
+        "查找云盘文件",
+        "查看文件版本",
+        "移动网盘文件",
+        "重命名 OneDrive 文件"
+      ]
+    }
   ]
 }
