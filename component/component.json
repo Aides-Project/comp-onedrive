@@ -37,5 +37,33 @@
         "重命名 OneDrive 文件"
       ]
     }
+  ],
+  "views": [
+    {
+      "id": "files",
+      "name": "OneDrive files",
+      "entry": "views/files.json",
+      "requires": [
+        "connector:onedrive"
+      ]
+    },
+    {
+      "id": "transfer",
+      "name": "Transfers",
+      "entry": "views/transfer.json",
+      "requires": [
+        "connector:onedrive"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "recent",
+      "name": "Recent changes",
+      "entry": "widgets/recent.json",
+      "requires": [
+        "connector:onedrive"
+      ]
+    }
   ]
 }

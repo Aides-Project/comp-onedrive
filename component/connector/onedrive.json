@@ -114,6 +114,38 @@
                 },
                 "path": {
                   "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024,
+                  "format": "resource"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "folder": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable"
+                  ]
                 }
               },
               "required": [
@@ -1564,6 +1596,9 @@
                     "staged",
                     "directory"
                   ]
+                },
+                "more": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -2020,6 +2055,38 @@
                 },
                 "path": {
                   "type": "string"
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024,
+                  "format": "resource"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "folder": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable"
+                  ]
                 }
               },
               "required": [

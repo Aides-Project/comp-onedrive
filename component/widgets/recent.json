@@ -1,0 +1,159 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.recent.name",
+  "accessibility": "@l10n:widget.recent.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {},
+  "dataSources": [
+    {
+      "id": "recent",
+      "operation": "recent",
+      "name": "@l10n:op.recent",
+      "input": {}
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.source"
+        },
+        {
+          "type": "text",
+          "fields": [
+            "source"
+          ],
+          "columns": {
+            "source": {
+              "label": "@l10n:field.source"
+            }
+          },
+          "source": "recent",
+          "title": "@l10n:field.source"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.resource"
+        },
+        {
+          "type": "text",
+          "fields": [
+            "resource"
+          ],
+          "columns": {
+            "resource": {
+              "label": "@l10n:field.resource"
+            }
+          },
+          "source": "recent",
+          "title": "@l10n:field.resource"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.asOf"
+        },
+        {
+          "type": "text",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:field.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          },
+          "source": "recent",
+          "title": "@l10n:field.asOf"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.status"
+        },
+        {
+          "type": "text",
+          "fields": [
+            "status"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            }
+          },
+          "source": "recent",
+          "title": "@l10n:field.status"
+        }
+      ]
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.retryAfter"
+        },
+        {
+          "type": "text",
+          "fields": [
+            "retryAfter"
+          ],
+          "columns": {
+            "retryAfter": {
+              "label": "@l10n:field.retryAfter"
+            }
+          },
+          "source": "recent",
+          "title": "@l10n:field.retryAfter"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:recent.help"
+    },
+    {
+      "type": "list",
+      "fields": [
+        "title",
+        "modified",
+        "detail"
+      ],
+      "columns": {
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "modified": {
+          "label": "@l10n:field.modified",
+          "format": "dateTime",
+          "timeZone": "local"
+        },
+        "detail": {
+          "label": "@l10n:field.detail"
+        }
+      },
+      "title": "@l10n:op.recent",
+      "source": "recent"
+    }
+  ],
+  "target": "files"
+}
