@@ -6,7 +6,10 @@
   "errorState": "@l10n:error",
   "state": {
     "folder": "",
-    "page": 1
+    "query": "",
+    "offset": 0,
+    "page": 1,
+    "localOffset": 0
   },
   "dataSources": [
     {
@@ -14,14 +17,19 @@
       "operation": "browse",
       "name": "@l10n:op.browse",
       "input": {
-        "folder": "$state.folder"
+        "folder": "$state.folder",
+        "query": "$state.query",
+        "offset": "$state.offset"
       }
     },
     {
       "id": "list",
       "operation": "list",
       "name": "@l10n:op.list",
-      "input": {}
+      "input": {
+        "offset": "$state.localOffset",
+        "limit": 50
+      }
     }
   ],
   "actions": [
@@ -79,8 +87,24 @@
     },
     {
       "type": "search",
-      "id": "folder",
-      "title": "@l10n:edit.folder"
+      "id": "query",
+      "title": "@l10n:edit.query"
+    },
+    {
+      "type": "toggle",
+      "id": "advanced",
+      "title": "@l10n:edit.advanced"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "advanced",
+      "children": [
+        {
+          "type": "search",
+          "id": "folder",
+          "title": "@l10n:edit.folder"
+        }
+      ]
     },
     {
       "type": "text",
@@ -425,16 +449,20 @@
           "label": "@l10n:field.size"
         },
         "detail": {
-          "label": "@l10n:field.detail"
+          "label": "@l10n:field.detail",
+          "detail": true
         },
         "path": {
-          "label": "@l10n:field.path"
+          "label": "@l10n:field.path",
+          "detail": true
         },
         "id": {
-          "label": "@l10n:field.id"
+          "label": "@l10n:field.id",
+          "detail": true
         },
         "version": {
-          "label": "@l10n:field.version"
+          "label": "@l10n:field.version",
+          "detail": true
         }
       },
       "title": "@l10n:op.browse",

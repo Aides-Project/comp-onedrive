@@ -92,3 +92,25 @@ test('The host schema keeps first-page compatibility and rejects forged page fie
   writeFileSync(join(dir,'pages.json'),JSON.stringify(vectors))
   assert.equal(run(['test','component','pages.json']).cases,vectors.length)
 })
+
+test('Browse, search and local pagination resolve independently through real page inputs',{skip:!cli},t=>{
+  const {dir,run}=prepare(t)
+  const vectors=[]
+  for(const page of [files,transfer]){
+    for(const source of page.dataSources){
+      for(const state of [page.state,{...page.state,folder:'Projects',query:'会议',offset:100,localOffset:50}]){
+        const input=Object.fromEntries(Object.entries(source.input).map(([k,v])=>[k,typeof v==='string'?state[v.slice(7)]:v]))
+        const local=source.id==='list'
+        assert.deepEqual(input,local?{offset:state.localOffset,limit:50}:
+          {folder:state.folder,query:state.query,offset:state.offset})
+        const vector={connector:'onedrive',operation:source.operation,caller:'view',input,expect:'accept'}
+        vectors.push(vector,{...vector,input:{...input,offset:10001},expect:'deny'})
+        for(const key of ['connection','account','tenant','driveID','folderItemID','path','cursor','skipToken','accessToken']){
+          vectors.push({...vector,input:{...input,[key]:'other'},expect:'deny'})
+        }
+      }
+    }
+  }
+  writeFileSync(join(dir,'sources.json'),JSON.stringify(vectors))
+  assert.equal(run(['test','component','sources.json']).cases,vectors.length)
+})

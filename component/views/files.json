@@ -7,6 +7,7 @@
   "state": {
     "folder": "",
     "query": "",
+    "offset": 0,
     "newfolder": "",
     "newname": "",
     "destination": ""
@@ -17,21 +18,13 @@
       "operation": "browse",
       "name": "@l10n:op.browse",
       "input": {
-        "folder": "$state.folder"
+        "folder": "$state.folder",
+        "query": "$state.query",
+        "offset": "$state.offset"
       }
     }
   ],
   "actions": [
-    {
-      "id": "search",
-      "operation": "browse",
-      "name": "@l10n:op.search",
-      "input": {
-        "resource": "$data.browse.resource",
-        "folder": "$data.browse.folder",
-        "query": "$state.query"
-      }
-    },
     {
       "id": "details",
       "operation": "details",
@@ -109,8 +102,24 @@
     },
     {
       "type": "search",
-      "id": "folder",
-      "title": "@l10n:edit.folder"
+      "id": "query",
+      "title": "@l10n:edit.query"
+    },
+    {
+      "type": "toggle",
+      "id": "advanced",
+      "title": "@l10n:edit.advanced"
+    },
+    {
+      "type": "group",
+      "visibleWhen": "advanced",
+      "children": [
+        {
+          "type": "search",
+          "id": "folder",
+          "title": "@l10n:edit.folder"
+        }
+      ]
     },
     {
       "type": "text",
@@ -259,91 +268,6 @@
       "text": "@l10n:conflict"
     },
     {
-      "type": "search",
-      "id": "query",
-      "title": "@l10n:edit.query",
-      "action": "search",
-      "required": true
-    },
-    {
-      "type": "result",
-      "fields": [
-        "status",
-        "resource",
-        "folder",
-        "version",
-        "asOf",
-        "retryAfter"
-      ],
-      "columns": {
-        "status": {
-          "label": "@l10n:field.status"
-        },
-        "resource": {
-          "label": "@l10n:field.resource"
-        },
-        "folder": {
-          "label": "@l10n:field.folder"
-        },
-        "version": {
-          "label": "@l10n:field.version"
-        },
-        "asOf": {
-          "label": "@l10n:field.asOf",
-          "format": "dateTime",
-          "timeZone": "local"
-        },
-        "retryAfter": {
-          "label": "@l10n:field.retryAfter"
-        }
-      },
-      "action": "search",
-      "itemsKey": "summary"
-    },
-    {
-      "type": "result",
-      "fields": [
-        "title",
-        "type",
-        "modified",
-        "size",
-        "detail",
-        "path",
-        "id",
-        "version"
-      ],
-      "columns": {
-        "title": {
-          "label": "@l10n:field.title"
-        },
-        "type": {
-          "label": "@l10n:field.type"
-        },
-        "modified": {
-          "label": "@l10n:field.modified",
-          "format": "dateTime",
-          "timeZone": "local"
-        },
-        "size": {
-          "label": "@l10n:field.size"
-        },
-        "detail": {
-          "label": "@l10n:field.detail"
-        },
-        "path": {
-          "label": "@l10n:field.path"
-        },
-        "id": {
-          "label": "@l10n:field.id"
-        },
-        "version": {
-          "label": "@l10n:field.version"
-        }
-      },
-      "action": "search",
-      "itemsKey": "items"
-    },
-    {
       "type": "navigation",
       "title": "@l10n:view.transfer.name",
       "target": "transfer"
@@ -476,16 +400,20 @@
           "label": "@l10n:field.size"
         },
         "detail": {
-          "label": "@l10n:field.detail"
+          "label": "@l10n:field.detail",
+          "detail": true
         },
         "path": {
-          "label": "@l10n:field.path"
+          "label": "@l10n:field.path",
+          "detail": true
         },
         "id": {
-          "label": "@l10n:field.id"
+          "label": "@l10n:field.id",
+          "detail": true
         },
         "version": {
-          "label": "@l10n:field.version"
+          "label": "@l10n:field.version",
+          "detail": true
         }
       },
       "title": "@l10n:op.browse",

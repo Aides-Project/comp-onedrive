@@ -39,7 +39,7 @@ test('Native pages, both dictionaries and read-only automatic sources',()=>{
 
 test('Browse loads without a search term and writes track the loaded folder, not the text draft',()=>{
   for(const page of [files,transfer]){
-    assert.deepEqual(page.dataSources.find(s=>s.id==='browse').input,{folder:'$state.folder'})
+    assert.deepEqual(page.dataSources.find(s=>s.id==='browse').input,{folder:'$state.folder',query:'$state.query',offset:'$state.offset'})
     for(const action of page.actions.filter(a=>['mkdir','rename','move','upload','download'].includes(a.operation))){
       assert.equal(action.input.folder,'$data.browse.folder')
       assert.equal(action.input.resource,'$data.browse.resource')
@@ -54,7 +54,6 @@ test('Browse loads without a search term and writes track the loaded folder, not
   assert.equal(move.old,'$row.title')
   assert.equal(move.destination,inputs(files,'destination').folder)
   assert.equal(move.destinationVersion,'$result.version')
-  assert.equal(inputs(files,'search').query,'$state.query')
 })
 
 test('Reviewed local file and selected output are never free text or Chat actions',()=>{
@@ -66,4 +65,22 @@ test('Reviewed local file and selected output are never free text or Chat action
   assert.equal(download.name,'$row.title')
   assert.deepEqual(controls(transfer.layout).filter(n=>n.reference),[])
   assert.deepEqual(controls(files.layout).filter(n=>n.reference).map(n=>n.reference),[['title','type','size','modified']])
+})
+
+test('Both pages filter and page the actionable list instead of a detached result',()=>{
+  for(const page of [files,transfer]){
+    const browse=page.dataSources.find(source=>source.operation==='browse')
+    assert.equal(browse.id,'browse')
+    assert.deepEqual([page.state.folder,page.state.query,page.state.offset],['','',0])
+    const nodes=controls(page.layout)
+    assert.ok(nodes.some(n=>n.type==='list'&&n.source===browse.id&&n.children.length))
+    for(const key of ['folder','query']){
+      assert.ok(nodes.some(n=>n.id===key&&n.type==='search'&&!n.action&&!n.required))
+    }
+    assert.ok(!nodes.some(n=>n.id==='offset'))
+    assert.ok(!page.actions.some(a=>a.input.query||a.input.offset))
+    assert.ok(nodes.some(n=>n.type==='binding'))
+    assert.ok(nodes.some(n=>n.source===browse.id&&n.fields.includes('status')))
+    assert.ok(nodes.some(n=>n.source===browse.id&&n.fields.includes('resource')))
+  }
 })
