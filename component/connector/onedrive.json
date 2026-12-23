@@ -1927,6 +1927,396 @@
           "id": "onedrive"
         }
       }
+    },
+    {
+      "id": "recent",
+      "name": "Recently modified items",
+      "aliases": [
+        "最近修改"
+      ],
+      "description": "Show recent items in the selected folder only.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "rateLimited",
+              "unavailable"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          },
+          "version": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "file",
+                    "folder",
+                    "version"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "version": {
+                  "type": "string"
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "detail",
+                "type",
+                "size",
+                "version",
+                "modified",
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024,
+                  "format": "resource"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "folder": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "version": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "resource",
+                "source",
+                "asOf",
+                "folder",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "asOf",
+          "folder",
+          "version",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "folder"
+      ],
+      "connection": "onedrive",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "onedrive"
+        }
+      }
+    },
+    {
+      "id": "refresh",
+      "name": "Refresh selected folder",
+      "aliases": [
+        "刷新所选文件夹"
+      ],
+      "description": "Refresh a bounded snapshot with separate network consent.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "empty",
+              "partial",
+              "restricted",
+              "rateLimited",
+              "unavailable"
+            ]
+          },
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "format": "resource"
+          },
+          "source": {
+            "type": "string"
+          },
+          "asOf": {
+            "type": "string"
+          },
+          "folder": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 4096
+          },
+          "version": {
+            "type": "string"
+          },
+          "retryAfter": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "file",
+                    "folder",
+                    "version"
+                  ]
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "version": {
+                  "type": "string"
+                },
+                "modified": {
+                  "type": "string"
+                },
+                "path": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "detail",
+                "type",
+                "size",
+                "version",
+                "modified",
+                "path"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 500
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "ok",
+                    "empty",
+                    "partial",
+                    "restricted",
+                    "rateLimited",
+                    "unavailable"
+                  ]
+                },
+                "resource": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 1024,
+                  "format": "resource"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "asOf": {
+                  "type": "string"
+                },
+                "folder": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 4096
+                },
+                "version": {
+                  "type": "string"
+                },
+                "retryAfter": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "required": [
+                "status",
+                "resource",
+                "source",
+                "asOf",
+                "folder",
+                "version"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "status",
+          "resource",
+          "source",
+          "asOf",
+          "folder",
+          "version",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "folder"
+      ],
+      "connection": "onedrive",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "automation"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "sync",
+        "action": "refresh",
+        "profile": {
+          "id": "onedrive"
+        }
+      }
     }
   ]
 }

@@ -53,3 +53,13 @@ test('Only a View can select or transfer bytes',()=>{
   assert.ok(upload.output.required.includes('digest'))
   assert.deepEqual(upload.output.properties.status.enum,['verified'])
 })
+
+test('No implicit background writes, credentials, cursors or drive-wide delta',()=>{
+  const availableTo=role=>connector.operations.filter(o=>o.availability.includes(role)).map(o=>o.id)
+  assert.deepEqual(availableTo('automation'),['refresh'])
+  assert.deepEqual(availableTo('widget'),['recent'])
+  const op=connector.operations.find(o=>o.id==='refresh')
+  assert.equal(op.execution.capability,'sync')
+  assert.deepEqual(op.effects,['read','outbound'])
+  assert.deepEqual(Object.keys(op.input.properties),['resource'])
+})

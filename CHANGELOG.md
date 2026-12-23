@@ -4,3 +4,4 @@
 
 - Bind one delegated OneDrive account and selected folder. Read scoped metadata and review versioned changes.
 - Add user-initiated previews and new-copy transfers with version, name and digest checks.
+- Restrict recent items and read-only refresh to the selected folder. Keep upload recovery in the host.

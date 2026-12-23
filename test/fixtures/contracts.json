@@ -967,5 +967,148 @@
       "content": "raw"
     },
     "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "resource": "D/F",
+      "folder": "",
+      "source": "OneDrive",
+      "status": "empty",
+      "asOf": "2026-12-20T00:00:00Z",
+      "version": "parent",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "resource": "D/F",
+      "folder": "",
+      "source": "OneDrive",
+      "status": "partial",
+      "asOf": "2026-12-20T00:00:00Z",
+      "version": "parent",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "resource": "D/F",
+      "folder": "",
+      "source": "OneDrive",
+      "status": "restricted",
+      "asOf": "2026-12-20T00:00:00Z",
+      "version": "parent",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "resource": "D/F",
+      "folder": "",
+      "source": "OneDrive",
+      "status": "rateLimited",
+      "asOf": "2026-12-20T00:00:00Z",
+      "version": "parent",
+      "items": [],
+      "retryAfter": 60
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "widget",
+    "input": {},
+    "output": {
+      "resource": "D/F",
+      "folder": "",
+      "source": "OneDrive",
+      "status": "unavailable",
+      "asOf": "2026-12-20T00:00:00Z",
+      "version": "parent",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {},
+    "output": {
+      "resource": "D/F",
+      "folder": "",
+      "source": "OneDrive",
+      "status": "empty",
+      "asOf": "2026-12-20T00:00:00Z",
+      "version": "parent",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "refresh",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "refresh",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "refresh",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "refresh",
+    "caller": "script",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "refresh",
+    "caller": "automation",
+    "input": {
+      "folder": "other"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "widget",
+    "input": {
+      "cursor": "redacted"
+    },
+    "expect": "deny"
   }
 ]
