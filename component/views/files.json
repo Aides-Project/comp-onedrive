@@ -118,12 +118,38 @@
           "type": "search",
           "id": "folder",
           "title": "@l10n:edit.folder"
+        },
+        {
+          "type": "text",
+          "text": "@l10n:folder.help"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "text",
+              "text": "@l10n:field.version"
+            },
+            {
+              "type": "text",
+              "fields": [
+                "version"
+              ],
+              "columns": {
+                "version": {
+                  "label": "@l10n:field.version"
+                }
+              },
+              "source": "browse",
+              "title": "@l10n:field.version"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "text": "@l10n:conflict"
         }
       ]
-    },
-    {
-      "type": "text",
-      "text": "@l10n:folder.help"
     },
     {
       "type": "row",
@@ -166,28 +192,6 @@
           },
           "source": "browse",
           "title": "@l10n:field.folder"
-        }
-      ]
-    },
-    {
-      "type": "row",
-      "children": [
-        {
-          "type": "text",
-          "text": "@l10n:field.version"
-        },
-        {
-          "type": "text",
-          "fields": [
-            "version"
-          ],
-          "columns": {
-            "version": {
-              "label": "@l10n:field.version"
-            }
-          },
-          "source": "browse",
-          "title": "@l10n:field.version"
         }
       ]
     },
@@ -262,10 +266,6 @@
     {
       "type": "text",
       "text": "@l10n:states"
-    },
-    {
-      "type": "text",
-      "text": "@l10n:conflict"
     },
     {
       "type": "navigation",

@@ -84,3 +84,19 @@ test('Both pages filter and page the actionable list instead of a detached resul
     assert.ok(nodes.some(n=>n.source===browse.id&&n.fields.includes('resource')))
   }
 })
+
+test('Localize every service status, file type and origin without changing its wire value',()=>{
+  const keys=new Set(['ui.status.pending','ui.status.unknown'])
+  for(const {output} of connector.operations){
+    for(const fields of [output.properties,output.properties.items?.items.properties]){
+      for(const field of ['status','type','kind']){
+        for(const value of fields?.[field]?.enum??[]) keys.add('ui.'+field+'.'+value)
+      }
+    }
+  }
+  for(const key of keys){
+    assert.ok(en[key]?.trim(),key)
+    assert.ok(zh[key]?.trim(),key)
+    assert.notEqual(en[key],zh[key])
+  }
+})
