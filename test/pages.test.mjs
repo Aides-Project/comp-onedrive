@@ -100,3 +100,22 @@ test('Localize every service status, file type and origin without changing its w
     assert.notEqual(en[key],zh[key])
   }
 })
+
+test('Both views show localized account guidance and forward only the loaded root to remote actions',()=>{
+  for(const page of [files,transfer]){
+    const options=page.layout.find(node=>node.visibleWhen==='advanced')
+    assert.ok(options.children.some(node=>node.text==='@l10n:scope.help'))
+    for(const locale of [en,zh]){
+      assert.match(locale['scope.help'],/OneDrive/)
+      assert.match(locale['scope.help'],/Outlook/)
+      assert.match(locale['scope.help'],/Microsoft/)
+      assert.match(locale.error,/OneDrive/)
+    }
+    assert.ok(!('resource' in page.state))
+    for(const action of page.actions){
+      if(action.operation==='read') continue
+      assert.equal(action.input.resource,'$data.browse.resource',action.id)
+    }
+  }
+  assert.deepEqual(recent.dataSources.map(source=>[source.operation,source.input]),[['recent',{}]])
+})

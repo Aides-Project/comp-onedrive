@@ -114,3 +114,30 @@ test('Browse, search and local pagination resolve independently through real pag
   writeFileSync(join(dir,'sources.json'),JSON.stringify(vectors))
   assert.equal(run(['test','component','sources.json']).cases,vectors.length)
 })
+
+test('OneDrive inputs allow a resource selector but reject caller-supplied identity and grant fields',{skip:!cli},t=>{
+  const {dir,run}=prepare(t)
+  // These fixtures verify the package boundary. Membership and case-sensitive
+  // root authorization are host checks, performed with the live binding.
+  const vectors=[]
+  const seen=new Set()
+  for(const {connector,operation,caller,input,expect} of cases){
+    if(expect!=='accept'||seen.has(operation)) continue
+    seen.add(operation)
+    const vector={connector,operation,caller,input,expect}
+    vectors.push(vector)
+    for(const key of ['account','tenant','subject','connection','clientID','outlook','scope','driveID','folderItemID','accessToken','root','resourceID']){
+      vectors.push({...vector,input:{...input,[key]:'other'},expect:'deny'})
+    }
+    if(operation==='list'||operation==='read') continue
+    for(const resource of ['AA/F','aa/F','AA/f','',null,['AA/F','aa/F'],{id:'AA/F'}]){
+      vectors.push({...vector,input:{...input,resource},expect:typeof resource==='string'&&resource?'accept':'deny'})
+    }
+    const readOnly=['browse','details','versions','recent','refresh','preview'].includes(operation)
+    const {resource,...rest}=input
+    vectors.push({...vector,input:rest,expect:readOnly?'accept':'deny'})
+  }
+  assert.equal(seen.size,13)
+  writeFileSync(join(dir,'resources.json'),JSON.stringify(vectors))
+  assert.equal(run(['test','component','resources.json']).cases,vectors.length)
+})

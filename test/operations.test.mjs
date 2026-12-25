@@ -78,3 +78,26 @@ test('Only browse accepts offsets or supplies a continuation, with compatible fi
     assert.ok(!('next' in op.output.properties))
   }
 })
+
+test('The complete OneDrive surface stays on reviewed service, sync and local file routes',()=>{
+  const expected={
+    browse:['read','view','agent'], details:['read','view','agent'], versions:['read','view','agent'],
+    recent:['read','view','agent','widget'], refresh:['refresh','automation'],
+    mkdir:['create','view','agent'], rename:['update','view','agent'], move:['update','view','agent'],
+    preview:['read','view'], download:['create','view'], upload:['create','view'],
+    list:['list','view'], read:['read','view']
+  }
+  assert.deepEqual(connector.resources,[{id:'folder',type:'directory'}])
+  assert.deepEqual(connector.operations.map(op=>op.id).sort(),Object.keys(expected).sort())
+  for(const op of connector.operations){
+    const [action,...callers]=expected[op.id]
+    const local=['list','read'].includes(op.id)
+    const capability=local?'file':op.id==='refresh'?'sync':'service'
+    const execution={adapter:'host',version:1,capability,action}
+    if(!local) execution.profile={id:'onedrive'}
+    assert.deepEqual(op.execution,execution)
+    assert.deepEqual(op.availability,callers)
+    assert.deepEqual(op.effects,local?['read']:[action==='refresh'?'read':action,'outbound'])
+    if(!local) assert.deepEqual(op.input.properties.resource,{type:'string',minLength:1,maxLength:1024,format:'resource'})
+  }
+})
