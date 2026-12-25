@@ -13,7 +13,7 @@ Planned for 1.1.0.
 
 ### Upgrade
 
-- Require Aides 0.8.1. Retain all entry IDs and permission boundaries. No data migration is required.
+- Retain all entry IDs and permission boundaries. No data migration is required.
 
 ## 1.0.0
 
