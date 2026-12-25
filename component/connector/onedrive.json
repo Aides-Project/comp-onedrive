@@ -18,7 +18,7 @@
       "aliases": [
         "浏览或查找文件"
       ],
-      "description": "List one folder or filter its names with query. Continue with next as offset for the same resource, folder and query.",
+      "description": "List one selected folder or filter names with query. For multiple roots, ask which one and pass its exact resource. Continue with next as offset only for that resource, folder and query.",
       "input": {
         "type": "object",
         "properties": {
@@ -265,7 +265,7 @@
       "aliases": [
         "项目详情"
       ],
-      "description": "Read the selected item at the observed version.",
+      "description": "Use the resource, folder, ID and version returned by the selected OneDrive listing.",
       "input": {
         "type": "object",
         "properties": {
@@ -478,7 +478,7 @@
       "aliases": [
         "查看文件版本"
       ],
-      "description": "List historical versions for the observed file.",
+      "description": "Use the resource, folder, ID and version from the same listing. Historical versions are read-only.",
       "input": {
         "type": "object",
         "properties": {
@@ -691,7 +691,7 @@
       "aliases": [
         "新建文件夹"
       ],
-      "description": "Use the observed parent version. Never overwrite.",
+      "description": "Use the selected resource and observed parent version. Requires drive.write and approval. Never overwrite.",
       "input": {
         "type": "object",
         "properties": {
@@ -895,7 +895,7 @@
       "aliases": [
         "重命名"
       ],
-      "description": "Review the exact old and new names. Never overwrite.",
+      "description": "Keep the observed resource, item and version. Review the exact old and new names. Requires drive.write and approval. Never overwrite.",
       "input": {
         "type": "object",
         "properties": {
@@ -1111,7 +1111,7 @@
       "aliases": [
         "移动到同一范围内"
       ],
-      "description": "Review the item and destination folder versions. Same drive and selected tree only.",
+      "description": "Check the destination under the same resource first. Review both versions. Requires drive.write and approval. Never move between roots.",
       "input": {
         "type": "object",
         "properties": {
@@ -1979,7 +1979,7 @@
       "aliases": [
         "最近修改"
       ],
-      "description": "Show recent items in the selected folder only.",
+      "description": "Show recent items from one selected folder. With multiple roots, ask which one and pass its exact resource.",
       "input": {
         "type": "object",
         "properties": {
@@ -2207,7 +2207,7 @@
       "aliases": [
         "刷新所选文件夹"
       ],
-      "description": "Refresh a bounded snapshot with separate network consent.",
+      "description": "Refresh a single selected resource with drive.sync and separate network consent. Specify the resource for multi-root bindings.",
       "input": {
         "type": "object",
         "properties": {

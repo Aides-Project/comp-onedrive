@@ -115,6 +115,10 @@
       "visibleWhen": "advanced",
       "children": [
         {
+          "type": "text",
+          "text": "@l10n:scope.help"
+        },
+        {
           "type": "search",
           "id": "folder",
           "title": "@l10n:edit.folder"
