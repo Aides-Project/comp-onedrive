@@ -6,6 +6,7 @@
   "view.files.name": "OneDrive 文件",
   "view.transfer.name": "文件传输",
   "widget.recent.name": "最近更改",
+  "files.empty": "没有匹配的文件、文件夹或历史版本。请核对 OneDrive 账户和所选文件夹。",
   "empty": "暂无项目。请核对选定的 OneDrive 文件夹、搜索条件和访问状态。",
   "error": "请在“设置 → 账户”中检查 OneDrive 连接，并核对本领域所选文件夹。恢复连接或使用原账户重新登录。发生冲突时请刷新。若写入结果未知，请先核对回执和目标。",
   "ui.no_results": "没有匹配的项目",

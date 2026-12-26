@@ -6,6 +6,7 @@
   "view.files.name": "OneDrive files",
   "view.transfer.name": "Transfers",
   "widget.recent.name": "Recent changes",
+  "files.empty": "No matching items or versions. Check the OneDrive account and selected folder.",
   "empty": "No items to display. Check the selected OneDrive folder, search and access status.",
   "error": "Check the OneDrive connection in Settings → Accounts and the folder selected in this Area. Resume or sign in again with the same account. Reload on conflict. If a write is uncertain, check the receipt and destination first.",
   "ui.no_results": "No matching items",

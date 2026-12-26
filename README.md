@@ -56,9 +56,13 @@ Removing a binding or disabling an Area blocks further access there. Disconnect 
 
 ## Development
 
-### Testing the 1.1.0 changes
+### Testing the 1.2.0 changes
 
-Version 1.1.0 is in development. Test with Aides 0.8.1 or later and version 1 of `service`, `driveView`, `file` and `sync`. Aides 0.8.0 can keep OneDrive 1.0.0.
+Version 1.2.0 is in development. Test with Aides 0.8.3 or later and version 1 of `chatSummary`, `service`, `driveView`, `file` and `sync`. Aides 0.8.0 can keep OneDrive 1.0.0.
+
+Ask “What changed recently in this OneDrive folder?” or “Which versions of the selected report are available?” Recent items show the name, type and modification time. Version history shows the version number, modification time and size in bytes. A partial list can omit results. Both cards use an approved Chat read on the selected connection. They are temporary and read-only. With an active View on the same binding, open **OneDrive files** to review the folder. Use **Transfers** for previews or copies. If access expires, check the original connection before requesting fresh results.
+
+在聊天中询问“这个 OneDrive 文件夹最近有哪些修改？”或“所选报告有哪些历史版本？”。最近项显示名称、类型和修改时间，版本记录显示版本号、修改时间和字节数。部分结果可能有遗漏。两张卡片都只临时展示已授权的读取结果。若同一绑定的「OneDrive 文件」页面可用，可打开页面核对目录。预览和复制请前往「文件传输」。授权过期时先检查原连接，不能换用同名账户。
 
 In Settings → Accounts choose a verified personal, school or work Microsoft identity, or add another account. Authorize OneDrive separately from Outlook. Sign-in can start on a paired device. The workspace host keeps the credentials. Aides verifies the tenant and Graph user ID, even if two accounts have the same display name or email. Never enter a password or access token in a page or Chat.
 
@@ -86,7 +90,7 @@ This manual route uses the Transfers page’s download grant for a OneDrive sour
 
 Pause the OneDrive connection to stop its operations without pausing Outlook. Pausing the entire account blocks its other services too. Check Accounts to resume or reauthorize the same Microsoft identity. If permissions changed, review the available folders and operations again. A new identity requires a separate connection. Do not replay pending changes after recovery.
 
-No dataset migration is required. Version 1.1.0 retains connector, resource, operation, page and widget IDs. Review grants on upgrade. If the new host or package fails verification, keep the last compatible verified version or disable the binding. Existing 1.0.0 installations report partial results when a list is truncated. After a rollback, recheck the account and folder and make new approvals.
+No dataset migration is required. Version 1.2.0 retains connector, resource, operation, page and widget IDs. Review grants on upgrade. If the new host or package fails verification, keep the last compatible verified version or disable the binding. Existing 1.0.0 installations report partial results when a list is truncated. After a rollback, recheck the account and folder and make new approvals.
 
 ### Offline checks
 
@@ -95,6 +99,7 @@ Use Node 24.12 or later and set `AIDES_COMPONENT_CLI` to the absolute path to `c
 ~~~sh
 for check in inspect validate locales test; do node "$AIDES_COMPONENT_CLI" "$check" component || exit 1; done
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts-chat.json
 node --test test/*.test.mjs
 node "$AIDES_COMPONENT_CLI" package component dist
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256

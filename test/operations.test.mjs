@@ -4,7 +4,7 @@ import manifest from '../component/component.json' with {type:'json'}
 import connector from '../component/connector/onedrive.json' with {type:'json'}
 
 test('One delegated account, one selected folder, no scripts or secondary origin',()=>{
-  assert.equal(manifest.minAidesVersion,'0.8.1')
+  assert.equal(manifest.minAidesVersion,'0.8.3')
   assert.deepEqual(connector.connections,[{id:'onedrive',origin:'https://graph.microsoft.com'}])
   assert.deepEqual(connector.resources.map(r=>r.id),['folder'])
   for(const op of connector.operations){

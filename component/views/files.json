@@ -2,7 +2,31 @@
   "presentationVersion": 4,
   "title": "@l10n:view.files.name",
   "accessibility": "@l10n:view.files.name",
-  "emptyState": "@l10n:empty",
+  "emptyState": "@l10n:files.empty",
+  "chat": [
+    {
+      "mode": "summary",
+      "connector": "onedrive",
+      "operation": "recent",
+      "layout": "list",
+      "fields": [
+        "items.title",
+        "items.type",
+        "items.modified"
+      ]
+    },
+    {
+      "mode": "summary",
+      "connector": "onedrive",
+      "operation": "versions",
+      "layout": "table",
+      "fields": [
+        "items.version",
+        "items.modified",
+        "items.size"
+      ]
+    }
+  ],
   "errorState": "@l10n:error",
   "state": {
     "folder": "",

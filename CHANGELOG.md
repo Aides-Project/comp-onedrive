@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
-Planned for 1.1.0.
+### Added
+
+- View recent changes and file version history in read-only Chat cards. Open OneDrive files using the same binding when available. Transfers stay in their own page.
 
 ### Improved
 
@@ -13,7 +15,7 @@ Planned for 1.1.0.
 
 ### Upgrade
 
-- Retain all entry IDs and permission boundaries. No data migration is required.
+- Requires Aides 0.8.3 with chat summaries. Retain all entry IDs and permission boundaries. No data migration is required.
 
 ## 1.0.0
 

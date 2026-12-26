@@ -1,6 +1,6 @@
 # Developing OneDrive
 
-Read README, CHANGELOG, the manifest, connector, pages, Skill and tests before editing. Match the current host v1 contracts and Aides 0.8.1 minimum. Keep shared workflows pinned together. Inspect the pinned specifications/v1, schemas/v1 and sdk/typescript, and verify any new contract locally before requesting a pin change.
+Read README, CHANGELOG, the manifest, connector, pages, Skill and tests before editing. Match the current host v1 contracts and Aides 0.8.3 minimum for chat summaries. Keep shared workflows pinned together. Inspect the pinned specifications/v1, schemas/v1 and sdk/typescript, and verify any new contract locally before requesting a pin change.
 
 Keep the runtime declarative. The reviewed host owns delegated sign-in, drive and item checks, file selection, approval, transfer and verification. Never add a script, password, raw file, bearer header, signed URL, arbitrary destination or account fallback. Keep account bindings separate from Outlook and from other Areas. Use only synthetic fixtures, disposable workspaces and mock endpoints for tests. No production actions.
 

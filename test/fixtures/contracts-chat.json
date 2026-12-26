@@ -1,0 +1,292 @@
+[
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "ok",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "",
+      "version": "parent",
+      "items": [
+        {
+          "id": "AB",
+          "title": "Review.docx",
+          "detail": "2026-12-20T00:00:00Z · 80 B",
+          "type": "file",
+          "size": 80,
+          "version": "v1",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "AB"
+        },
+        {
+          "id": "F2",
+          "title": "会议 Notes",
+          "detail": "2026-12-20T00:00:00Z · 0 B",
+          "type": "folder",
+          "size": 0,
+          "version": "v1",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "F2"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "ok",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "v1",
+      "items": [
+        {
+          "id": "AB",
+          "title": "1.0",
+          "detail": "2026-12-20T00:00:00Z · 80 B",
+          "type": "version",
+          "size": 80,
+          "version": "1.0",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "Projects/AB"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "empty",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "",
+      "version": "parent",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "partial",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "",
+      "version": "parent",
+      "items": [
+        {
+          "id": "AB",
+          "title": "Review.docx",
+          "detail": "2026-12-20T00:00:00Z · 80 B",
+          "type": "file",
+          "size": 80,
+          "version": "v1",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "AB"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "restricted",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "",
+      "version": "",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "unavailable",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "",
+      "version": "",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "recent",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "rateLimited",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "",
+      "version": "",
+      "items": [],
+      "retryAfter": 60
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "empty",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "v1",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "partial",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "v1",
+      "items": [
+        {
+          "id": "AB",
+          "title": "1.0",
+          "detail": "2026-12-20T00:00:00Z · 80 B",
+          "type": "version",
+          "size": 80,
+          "version": "1.0",
+          "modified": "2026-12-20T00:00:00Z",
+          "path": "Projects/AB"
+        }
+      ]
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "restricted",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "unavailable",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "",
+      "items": []
+    },
+    "expect": "accept"
+  },
+  {
+    "connector": "onedrive",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "resource": "D/F",
+      "folder": "Projects",
+      "id": "AB",
+      "version": "v1"
+    },
+    "output": {
+      "resource": "D/F",
+      "source": "OneDrive",
+      "status": "rateLimited",
+      "asOf": "2026-12-20T00:00:00Z",
+      "folder": "Projects",
+      "version": "",
+      "items": [],
+      "retryAfter": 60
+    },
+    "expect": "accept"
+  }
+]

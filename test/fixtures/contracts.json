@@ -105,15 +105,15 @@
       "status": "ok",
       "asOf": "2026-12-20T00:00:00Z",
       "folder": "Projects",
-      "version": "parent",
+      "version": "v1",
       "items": [
         {
           "id": "AB",
-          "title": "Review.docx",
-          "detail": "Draft",
+          "title": "1.0",
+          "detail": "2026-12-20T00:00:00Z · 80 B",
           "type": "version",
           "size": 80,
-          "version": "v1",
+          "version": "1.0",
           "modified": "2026-12-20T00:00:00Z",
           "path": "Projects/AB"
         }

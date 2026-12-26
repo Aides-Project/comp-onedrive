@@ -141,3 +141,43 @@ test('OneDrive inputs allow a resource selector but reject caller-supplied ident
   writeFileSync(join(dir,'resources.json'),JSON.stringify(vectors))
   assert.equal(run(['test','component','resources.json']).cases,vectors.length)
 })
+
+test('Chat receipts reject identity overrides, missing selection versions and unexpected data',{skip:!cli},t=>{
+  const {dir,run}=prepare(t)
+  const samples=JSON.parse(readFileSync(new URL('./fixtures/contracts-chat.json',import.meta.url)))
+  const vectors=[]
+  for(const card of files.chat){
+    const sample=samples.find(c=>c.operation===card.operation&&c.output.status==='ok')
+    const {input,output}=sample
+    const deny=change=>vectors.push({...sample,...change,expect:'deny'})
+    vectors.push(sample)
+    for(const key of ['account','connection','tenant','grant','device','folderItemID','accessToken']){
+      deny({input:{...input,[key]:'other'}})
+    }
+    if(card.operation==='versions'){
+      deny({input:{...input,version:undefined}})
+      deny({caller:'widget'})
+    }
+    for(const key of ['downloadUrl','account','body','credential','accessToken']){
+      deny({output:{...output,[key]:'other'}})
+      deny({output:{...output,items:[{...output.items[0],[key]:'other'}]}})
+    }
+  }
+  writeFileSync(join(dir,'identity.json'),JSON.stringify(vectors))
+  assert.equal(run(['test','component','identity.json']).cases,vectors.length)
+})
+
+test('The package validator blocks attempts to use private resources or transfer actions in Chat',{skip:!cli},t=>{
+  const {dir,run}=prepare(t)
+  const [recent]=files.chat
+  for(const change of [
+    {fields:['resource']}, {fields:['items.resource']}, {fields:['items.downloadUrl']},
+    {action:'download'}, {operation:'preview'}, {operation:'refresh'}, {account:'another'}
+  ]){
+    const modified={...files,chat:[{...recent,...change}]}
+    writeFileSync(join(dir,'component/views/files.json'),JSON.stringify(modified))
+    const result=run(['validate','component'],1)
+    assert.equal(result.ok,false)
+    assert.match(result.field,/views\/files\.json#\/chat/)
+  }
+})
